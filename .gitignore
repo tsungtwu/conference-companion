@@ -1,0 +1,9 @@
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+build/
+.DS_Store
+
+# XcodeGen generates the project; keep project.yml as source of truth
