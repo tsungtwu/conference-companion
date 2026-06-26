@@ -16,6 +16,10 @@ transcript and a shareable AI summary — all from one window.
 
 Built for **GTC 2026** (June 1 / 3 / 4), in person.
 
+<br>
+
+<img src="docs/screenshot.png" width="920" alt="Reviewing a session in Conference Companion — synced transcript, AI-generated chapters, and a shareable summary">
+
 </div>
 
 ---
