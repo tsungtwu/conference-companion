@@ -1,0 +1,1989 @@
+{
+  "sourceLanguage": "zh-Hant",
+  "strings": {
+    "## ⭐ 重點時刻\n": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "## ⭐ Key Moments\n"
+          }
+        }
+      }
+    },
+    "## 📝 我的筆記\n": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "## 📝 My Notes\n"
+          }
+        }
+      }
+    },
+    "## 🔖 章節\n": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "## 🔖 Chapters\n"
+          }
+        }
+      }
+    },
+    "## 🖼 投影片（%lld）\n": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "## 🖼 Slides (%lld)\n"
+          }
+        }
+      }
+    },
+    "## 🗣 逐字稿\n": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "## 🗣 Transcript\n"
+          }
+        }
+      }
+    },
+    "%@×": {},
+    "%lld": {},
+    "%lld 場": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sessions"
+          }
+        }
+      }
+    },
+    "100%": {},
+    "3 秒後截螢幕（先切到會議視窗）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot in 3s (switch to the meeting window first)"
+          }
+        }
+      }
+    },
+    "AI 總結": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI Summary"
+          }
+        }
+      }
+    },
+    "API Key 存在本機 UserDefaults，不外傳第三方。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The API key is stored locally in UserDefaults and never sent to third parties."
+          }
+        }
+      }
+    },
+    "API Key（本機服務可留空）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API Key (leave empty for local services)"
+          }
+        }
+      }
+    },
+    "API 回傳空白內容。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The API returned empty content."
+          }
+        }
+      }
+    },
+    "API 回應異常。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unexpected API response."
+          }
+        }
+      }
+    },
+    "API 錯誤：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API error: %@"
+          }
+        }
+      }
+    },
+    "Anthropic API Key": {},
+    "App 介面語言": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Language"
+          }
+        }
+      }
+    },
+    "Base URL": {},
+    "Base（推薦平衡、~145MB）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base (recommended balance, ~145MB)"
+          }
+        }
+      }
+    },
+    "Conference Companion": {},
+    "Large v3（最準、~1.5GB）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large v3 (most accurate, ~1.5GB)"
+          }
+        }
+      }
+    },
+    "Model": {},
+    "OpenAI 相容（自訂 Endpoint）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI-compatible (custom endpoint)"
+          }
+        }
+      }
+    },
+    "Provider": {},
+    "Small（較準、~480MB）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small (more accurate, ~480MB)"
+          }
+        }
+      }
+    },
+    "Tiny（最快、~75MB）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiny (fastest, ~75MB)"
+          }
+        }
+      }
+    },
+    "Track": {},
+    "Track：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track: %@"
+          }
+        }
+      }
+    },
+    "esc": {},
+    "· %@": {},
+    "−": {},
+    "✨ 產生摘要": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✨ Generate Summary"
+          }
+        }
+      }
+    },
+    "「摘要輸出語言」即時生效，下次產生摘要就套用；可與介面語言分開設定。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Summary output language” takes effect immediately and applies to the next summary; it can be set independently of the app language."
+          }
+        }
+      }
+    },
+    "下載／載入模型中…（首次較久，需網路）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading / loading model… (slower on first run, needs network)"
+          }
+        }
+      }
+    },
+    "今天": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
+    "介面語言變更需重新啟動 App 才會套用。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changing the app language requires relaunching the app to take effect."
+          }
+        }
+      }
+    },
+    "以預設為基礎，新建可編輯範本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create an editable template from the default"
+          }
+        }
+      }
+    },
+    "你的筆記": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Notes"
+          }
+        }
+      }
+    },
+    "使用範本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Template"
+          }
+        }
+      }
+    },
+    "例：GTC 2026（用來分組，選填）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. GTC 2026 (for grouping, optional)"
+          }
+        }
+      }
+    },
+    "例：Opening Keynote — 講者姓名": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Opening Keynote — speaker name"
+          }
+        }
+      }
+    },
+    "例：claude-sonnet-4-6、claude-opus-4-8": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. claude-sonnet-4-6, claude-opus-4-8"
+          }
+        }
+      }
+    },
+    "停止並轉逐字稿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop and transcribe"
+          }
+        }
+      }
+    },
+    "儲存位置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage Location"
+          }
+        }
+      }
+    },
+    "全部活動": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Events"
+          }
+        }
+      }
+    },
+    "共 %lld 頁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pages total"
+          }
+        }
+      }
+    },
+    "再新建一個": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create another"
+          }
+        }
+      }
+    },
+    "分享 / 匯出": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share / Export"
+          }
+        }
+      }
+    },
+    "刪除此範本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this template"
+          }
+        }
+      }
+    },
+    "刪除這場": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this session"
+          }
+        }
+      }
+    },
+    "到 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "to %lld"
+          }
+        }
+      }
+    },
+    "加到 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to %@"
+          }
+        }
+      }
+    },
+    "加投影片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Slides"
+          }
+        }
+      }
+    },
+    "加標籤…（Enter 新增）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a label… (Enter to add)"
+          }
+        }
+      }
+    },
+    "匯入 %lld 頁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import %lld pages"
+          }
+        }
+      }
+    },
+    "匯出 Markdown…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Markdown…"
+          }
+        }
+      }
+    },
+    "匯出含投影片的 .zip…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export .zip with slides…"
+          }
+        }
+      }
+    },
+    "即時上字（耗電，需較好裝置）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live captions (power-hungry, needs a capable device)"
+          }
+        }
+      }
+    },
+    "即時逐字稿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live Transcript"
+          }
+        }
+      }
+    },
+    "取消": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "可選取上方 OCR 文字複製": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select the OCR text above to copy"
+          }
+        }
+      }
+    },
+    "在目前時間插入書籤": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insert a bookmark at the current time"
+          }
+        }
+      }
+    },
+    "地點：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room: %@"
+          }
+        }
+      }
+    },
+    "好": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "存成 Markdown…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as Markdown…"
+          }
+        }
+      }
+    },
+    "尋找相機中… 把 iPhone 拿近並解鎖即可用連續互通相機拍投影幕": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for a camera… bring your iPhone close and unlock it to capture slides via Continuity Camera"
+          }
+        }
+      }
+    },
+    "尚未設定 Anthropic API Key（請到設定填入）。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic API key not set (add it in Settings)."
+          }
+        }
+      }
+    },
+    "尚未設定 Model 名稱（請到設定填入）。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model name not set (add it in Settings)."
+          }
+        }
+      }
+    },
+    "尚未設定 OpenAI 相容 Endpoint（請到設定填入 Base URL）。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI-compatible endpoint not set (add the Base URL in Settings)."
+          }
+        }
+      }
+    },
+    "尚無逐字稿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No transcript yet"
+          }
+        }
+      }
+    },
+    "已復原 %lld 場上次未正常結束的錄音（音訊已保留，可直接轉逐字稿）。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recovered %lld recording(s) that didn’t end properly last time (audio was kept; you can transcribe directly)."
+          }
+        }
+      }
+    },
+    "已暫停": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        }
+      }
+    },
+    "幾乎收不到聲音——確認麥克風來源（AirPods/外接）有沒有選對、是否被靜音。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost no audio — check the right mic source (AirPods/external) is selected and not muted."
+          }
+        }
+      }
+    },
+    "彙整中…（依場次數量與 provider 而定）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compiling… (depends on the number of sessions and the provider)"
+          }
+        }
+      }
+    },
+    "從 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from %lld"
+          }
+        }
+      }
+    },
+    "從圖片檔加入…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add from image files…"
+          }
+        }
+      }
+    },
+    "從投影片 PDF…（可預覽）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From a slides PDF… (with preview)"
+          }
+        }
+      }
+    },
+    "我的範本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Template"
+          }
+        }
+      }
+    },
+    "截圖失敗：%@。第一次請到「系統設定 ▸ 隱私權與安全性 ▸ 螢幕錄製」開啟並重啟 App。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot failed: %@. The first time, enable it in System Settings ▸ Privacy & Security ▸ Screen Recording and relaunch the app."
+          }
+        }
+      }
+    },
+    "截目前螢幕": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture current screen"
+          }
+        }
+      }
+    },
+    "截目前螢幕（線上）  ⌘⇧S": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture current screen (online)  ⌘⇧S"
+          }
+        }
+      }
+    },
+    "找不到可截取的螢幕。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No capturable display found."
+          }
+        }
+      }
+    },
+    "找不到符合的指令或議程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching command or session"
+          }
+        }
+      }
+    },
+    "把目前清單（可先用活動/搜尋篩選）彙整成一份總結": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compile the current list (optionally filtered by event/search) into one summary"
+          }
+        }
+      }
+    },
+    "把逐字稿、筆記、投影片文字交給 Claude，產出 TL;DR、重點、行動項與金句。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send the transcript, notes, and slide text to Claude to produce a TL;DR, key points, action items, and quotes."
+          }
+        }
+      }
+    },
+    "投影片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slides"
+          }
+        }
+      }
+    },
+    "投影片 @ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slide @ %@"
+          }
+        }
+      }
+    },
+    "投影片會錨定到目前的播放位置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slides are anchored to the current playback position"
+          }
+        }
+      }
+    },
+    "拍下這張": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture"
+          }
+        }
+      }
+    },
+    "拍投影片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture Slide"
+          }
+        }
+      }
+    },
+    "按 ⌘P 用 iPhone 連續互通相機拍投影幕。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press ⌘P to capture slides with your iPhone via Continuity Camera."
+          }
+        }
+      }
+    },
+    "按「開始錄製」開錄講者聲音，邊聽邊打筆記、拍投影片、標記重點。結束後自動轉逐字稿並產生摘要。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press “Start Recording” to capture the speaker’s audio. Take notes, capture slides, and mark highlights as you listen. When you stop, the transcript and summary are generated automatically."
+          }
+        }
+      }
+    },
+    "搜尋標題 / 筆記 / 逐字稿…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search titles / notes / transcript…"
+          }
+        }
+      }
+    },
+    "摘要 Prompt 範本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summary Prompt Template"
+          }
+        }
+      }
+    },
+    "摘要輸出語言": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summary Output Language"
+          }
+        }
+      }
+    },
+    "擷取中…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturing…"
+          }
+        }
+      }
+    },
+    "新的議程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New session"
+          }
+        }
+      }
+    },
+    "新的錄製": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Recording"
+          }
+        }
+      }
+    },
+    "日期：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date: %@"
+          }
+        }
+      }
+    },
+    "昨天": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday"
+          }
+        }
+      }
+    },
+    "時長：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration: %@"
+          }
+        }
+      }
+    },
+    "暫停": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "暫停錄製": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause recording"
+          }
+        }
+      }
+    },
+    "會呼叫 {Base URL}/chat/completions。例：OpenAI https://api.openai.com/v1（gpt-4o）、OpenRouter、Azure、本機 Ollama/LM Studio、公司 gateway。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calls {Base URL}/chat/completions. E.g. OpenAI https://api.openai.com/v1 (gpt-4o), OpenRouter, Azure, local Ollama/LM Studio, or a company gateway."
+          }
+        }
+      }
+    },
+    "會議室": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room"
+          }
+        }
+      }
+    },
+    "未取得麥克風權限，請到「系統設定 ▸ 隱私權與安全性 ▸ 麥克風」開啟。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone access not granted. Enable it in System Settings ▸ Privacy & Security ▸ Microphone."
+          }
+        }
+      }
+    },
+    "未命名議程": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untitled Session"
+          }
+        }
+      }
+    },
+    "本機模型（Whisper）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device Model (Whisper)"
+          }
+        }
+      }
+    },
+    "本機逐字稿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device"
+          }
+        }
+      }
+    },
+    "本機逐字稿改用 WhisperKit（離線、不需開啟系統聽寫）；所選模型首次使用會自動下載一次。雲端逐字稿為 Phase 2，目前自動改用本機。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device transcription uses WhisperKit (offline, no system Dictation needed); the chosen model downloads once on first use. Cloud transcription is Phase 2 and currently falls back to on-device."
+          }
+        }
+      }
+    },
+    "本機逐字稿需先開啟 macOS「聽寫」：系統設定 ▸ 鍵盤 ▸ 聽寫，並下載該語言模型後再試。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device transcription needs macOS Dictation enabled first: System Settings ▸ Keyboard ▸ Dictation; download the language model, then try again."
+          }
+        }
+      }
+    },
+    "本機（離線、隱私佳）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device (offline, better privacy)"
+          }
+        }
+      }
+    },
+    "標籤": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels"
+          }
+        }
+      }
+    },
+    "標籤：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels: %@"
+          }
+        }
+      }
+    },
+    "標記重點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Marker"
+          }
+        }
+      }
+    },
+    "模型載入失敗（首次需下載，請確認網路）：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to load the model (first run needs a download; check your network): %@"
+          }
+        }
+      }
+    },
+    "此範本是 AI 摘要的 system prompt；變更即時生效、不需重發版。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This template is the system prompt for AI summaries; changes take effect immediately, no re-release needed."
+          }
+        }
+      }
+    },
+    "此語言（%@）的語音辨識目前無法使用。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition for this language (%@) is currently unavailable."
+          }
+        }
+      }
+    },
+    "沒有偵測到語音內容。可能太小聲、麥克風沒選對，或講者語言（右上🌐）與內容不符——調整後可重轉。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No speech detected. It may be too quiet, the wrong mic, or the speaker language (🌐 top-right) doesn’t match the content — adjust and re-transcribe."
+          }
+        }
+      }
+    },
+    "沒有相機權限": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No camera access"
+          }
+        }
+      }
+    },
+    "沒有筆記或標記。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No notes or markers."
+          }
+        }
+      }
+    },
+    "沒有進行中的錄製": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No recording in progress"
+          }
+        }
+      }
+    },
+    "活動 / 會議": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Event / Meeting"
+          }
+        }
+      }
+    },
+    "活動總結": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Event Summary"
+          }
+        }
+      }
+    },
+    "活動：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Event: %@"
+          }
+        }
+      }
+    },
+    "準備中…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing…"
+          }
+        }
+      }
+    },
+    "準備好記錄這場議程了嗎？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready to capture this session?"
+          }
+        }
+      }
+    },
+    "無法開啟 PDF。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t open the PDF."
+          }
+        }
+      }
+    },
+    "無法開始錄音，請確認麥克風權限與裝置。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t start recording. Check microphone permission and device."
+          }
+        }
+      }
+    },
+    "產生中…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generating…"
+          }
+        }
+      }
+    },
+    "產生時機": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timing"
+          }
+        }
+      }
+    },
+    "產生章節": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate Chapters"
+          }
+        }
+      }
+    },
+    "用相機拍…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture with camera…"
+          }
+        }
+      }
+    },
+    "用相機拍（現場）  ⌘P": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture with camera (in person)  ⌘P"
+          }
+        }
+      }
+    },
+    "發生問題": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong"
+          }
+        }
+      }
+    },
+    "目前錄製中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording now"
+          }
+        }
+      }
+    },
+    "立即重新啟動": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relaunch Now"
+          }
+        }
+      }
+    },
+    "章節": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapters"
+          }
+        }
+      }
+    },
+    "符合": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fit"
+          }
+        }
+      }
+    },
+    "筆記與標記": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes & Markers"
+          }
+        }
+      }
+    },
+    "範本名稱": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Template Name"
+          }
+        }
+      }
+    },
+    "系統預設": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Default"
+          }
+        }
+      }
+    },
+    "結束": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "結束 App": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit App"
+          }
+        }
+      }
+    },
+    "結束後批次轉（最省電、最穩）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batch after stopping (most battery-friendly, most stable)"
+          }
+        }
+      }
+    },
+    "結束錄製": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop Recording"
+          }
+        }
+      }
+    },
+    "線上會議：把畫面存成投影片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Online meeting: save the screen as a slide"
+          }
+        }
+      }
+    },
+    "繼續": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume"
+          }
+        }
+      }
+    },
+    "繼續錄製": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume recording"
+          }
+        }
+      }
+    },
+    "複製": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
+    "複製分享摘要": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy shareable summary"
+          }
+        }
+      }
+    },
+    "複製摘要": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Summary"
+          }
+        }
+      }
+    },
+    "設定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "語言": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        }
+      }
+    },
+    "語音辨識未授權，請到系統設定開啟。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition not authorized. Enable it in System Settings."
+          }
+        }
+      }
+    },
+    "請到「系統設定 ▸ 隱私權與安全性 ▸ 相機」開啟後重試。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable it in System Settings ▸ Privacy & Security ▸ Camera, then try again."
+          }
+        }
+      }
+    },
+    "講者": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speaker"
+          }
+        }
+      }
+    },
+    "講者語言為「新錄製」的預設值；每場可在開始錄製時或回顧頁單獨調整。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The speaker language is the default for new recordings; adjust it per session when you start recording or in Review."
+          }
+        }
+      }
+    },
+    "講者語言（這場）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speaker Language (this session)"
+          }
+        }
+      }
+    },
+    "講者：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speaker: %@"
+          }
+        }
+      }
+    },
+    "議程名稱": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session Name"
+          }
+        }
+      }
+    },
+    "跟隨 App 語言": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow App Language"
+          }
+        }
+      }
+    },
+    "跟隨系統": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow System"
+          }
+        }
+      }
+    },
+    "跳到此刻": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jump here"
+          }
+        }
+      }
+    },
+    "跳到這個時間點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jump to this time"
+          }
+        }
+      }
+    },
+    "輸入指令或議程名稱…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type a command or session name…"
+          }
+        }
+      }
+    },
+    "輸入筆記…（Enter 送出）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type a note… (Enter to add)"
+          }
+        }
+      }
+    },
+    "轉換中…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Converting…"
+          }
+        }
+      }
+    },
+    "轉逐字稿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcribe"
+          }
+        }
+      }
+    },
+    "轉逐字稿中…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcribing…"
+          }
+        }
+      }
+    },
+    "轉逐字稿失敗：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcription failed: %@"
+          }
+        }
+      }
+    },
+    "辨識中…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognizing…"
+          }
+        }
+      }
+    },
+    "辨識來源": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcription Source"
+          }
+        }
+      }
+    },
+    "逐字稿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcript"
+          }
+        }
+      }
+    },
+    "逐字稿、AI、麥克風…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcription, AI, microphone…"
+          }
+        }
+      }
+    },
+    "逐字稿失敗": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcription failed"
+          }
+        }
+      }
+    },
+    "逐字稿完成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcript ready"
+          }
+        }
+      }
+    },
+    "逐字稿會在你按「結束」後，於本機自動產生（最省電、不靠會場網路）。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The transcript is generated on-device automatically after you press Stop (most battery-friendly, no venue network needed)."
+          }
+        }
+      }
+    },
+    "逐字稿產生失敗，可重試。長檔的本機辨識較花時間。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcription failed; you can retry. On-device recognition takes longer for long recordings."
+          }
+        }
+      }
+    },
+    "這場沒有拍投影片。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No slides captured for this session."
+          }
+        }
+      }
+    },
+    "這場的講者語言；改完可重轉逐字稿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The speaker language for this session; re-transcribe after changing it"
+          }
+        }
+      }
+    },
+    "這場還沒有逐字稿。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No transcript for this session yet."
+          }
+        }
+      }
+    },
+    "通知": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notice"
+          }
+        }
+      }
+    },
+    "選填": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional"
+          }
+        }
+      }
+    },
+    "還沒有筆記。邊聽邊打，按 Enter 送出，會自動蓋上當下時間戳。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No notes yet. Type as you listen and press Enter; each note is timestamped automatically."
+          }
+        }
+      }
+    },
+    "重新產生": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenerate"
+          }
+        }
+      }
+    },
+    "重新轉逐字稿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Re-transcribe"
+          }
+        }
+      }
+    },
+    "重點": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highlight"
+          }
+        }
+      }
+    },
+    "重點標題（可編輯）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marker title (editable)"
+          }
+        }
+      }
+    },
+    "錄製中 · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording · %@"
+          }
+        }
+      }
+    },
+    "開啟": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "開啟聽寫設定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Dictation Settings"
+          }
+        }
+      }
+    },
+    "開啟設定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "開始新錄製": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start New Recording"
+          }
+        }
+      }
+    },
+    "開始錄製": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Recording"
+          }
+        }
+      }
+    },
+    "雲端 API（需網路、較準）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud API (needs network, more accurate)"
+          }
+        }
+      }
+    },
+    "雲端逐字稿": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud"
+          }
+        }
+      }
+    },
+    "雲端逐字稿為 Phase 2，本次改用本機（Whisper）辨識。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud transcription is Phase 2; using on-device (Whisper) recognition this time."
+          }
+        }
+      }
+    },
+    "需先到設定填入 Anthropic API Key": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your Anthropic API key in Settings first"
+          }
+        }
+      }
+    },
+    "需先到設定填入 Model 名稱": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the model name in Settings first"
+          }
+        }
+      }
+    },
+    "需先到設定填入 OpenAI 相容 Endpoint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the OpenAI-compatible endpoint in Settings first"
+          }
+        }
+      }
+    },
+    "需要「螢幕錄製」權限：系統設定 ▸ 隱私權與安全性 ▸ 螢幕錄製，開啟後重啟 App 再試。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen Recording permission required: System Settings ▸ Privacy & Security ▸ Screen Recording; enable it, relaunch the app, and try again."
+          }
+        }
+      }
+    },
+    "頁面範圍": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page Range"
+          }
+        }
+      }
+    },
+    "預覽投影片 PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview Slides PDF"
+          }
+        }
+      }
+    },
+    "預設範本不可編輯、會隨 App 版本更新；要客製就新建一個。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The default template is read-only and updates with the app version; create a new one to customize."
+          }
+        }
+      }
+    },
+    "預設講者語言": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default Speaker Language"
+          }
+        }
+      }
+    },
+    "預設（內建，隨版本更新）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default (built-in, updates with version)"
+          }
+        }
+      }
+    },
+    "麥克風": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone"
+          }
+        }
+      }
+    },
+    "＋": {}
+  },
+  "version": "1.0"
+}

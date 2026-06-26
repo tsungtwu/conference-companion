@@ -31,7 +31,7 @@ final class Session {
     @Relationship(deleteRule: .cascade, inverse: \Chapter.session)
     var chapters: [Chapter] = []
 
-    init(title: String = "未命名議程",
+    init(title: String = String(localized: "未命名議程"),
          speaker: String = "",
          room: String = "",
          track: String = "",
@@ -130,7 +130,7 @@ final class Marker {
     var label: String
     var session: Session?
 
-    init(timestamp: TimeInterval, label: String = "重點") {
+    init(timestamp: TimeInterval, label: String = String(localized: "重點")) {
         self.id = UUID()
         self.timestamp = timestamp
         self.label = label

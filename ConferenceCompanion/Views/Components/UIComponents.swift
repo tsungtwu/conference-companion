@@ -3,7 +3,7 @@ import SwiftUI
 // MARK: - Capsule action button (icon + label + optional shortcut hint)
 
 struct CapsuleButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let systemImage: String
     var shortcut: String? = nil
     var prominent: Bool = false
@@ -50,9 +50,9 @@ struct CapsuleButton: View {
 
 struct EmptyState: View {
     let systemImage: String
-    let title: String
-    let message: String
-    var actionTitle: String? = nil
+    let title: LocalizedStringKey
+    let message: LocalizedStringKey
+    var actionTitle: LocalizedStringKey? = nil
     var action: (() -> Void)? = nil
 
     var body: some View {
@@ -78,7 +78,7 @@ struct EmptyState: View {
 // MARK: - Status pill
 
 struct StatusPill: View {
-    let text: String
+    let text: LocalizedStringKey
     var color: Color = Theme.text3
     var body: some View {
         Text(text)
@@ -127,7 +127,7 @@ struct FlowLayout: Layout {
 
 struct LabelEditor: View {
     @Binding var labels: [String]
-    var placeholder: String = "加標籤…（Enter 新增）"
+    var placeholder: LocalizedStringKey = "加標籤…（Enter 新增）"
     @State private var newLabel = ""
 
     var body: some View {

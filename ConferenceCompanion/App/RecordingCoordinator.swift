@@ -39,10 +39,10 @@ final class RecordingCoordinator {
                          locale: String = "en-US", event: String = "", labels: [String] = []) async {
         guard let modelContext else { return }
         guard await recorder.requestMicAccess() else {
-            lastError = "未取得麥克風權限，請到「系統設定 ▸ 隱私權與安全性 ▸ 麥克風」開啟。"
+            lastError = String(localized: "未取得麥克風權限，請到「系統設定 ▸ 隱私權與安全性 ▸ 麥克風」開啟。")
             return
         }
-        let session = Session(title: title.isEmpty ? "未命名議程" : title,
+        let session = Session(title: title.isEmpty ? String(localized: "未命名議程") : title,
                               speaker: speaker, room: room, track: track,
                               recognitionLocale: locale.isEmpty ? "en-US" : locale)
         session.eventName = event
@@ -102,7 +102,7 @@ final class RecordingCoordinator {
         }
         try? modelContext.save()
         if recovered > 0 {
-            notice = "已復原 \(recovered) 場上次未正常結束的錄音（音訊已保留，可直接轉逐字稿）。"
+            notice = String(localized: "已復原 \(recovered) 場上次未正常結束的錄音（音訊已保留，可直接轉逐字稿）。")
         }
     }
 
@@ -146,7 +146,7 @@ final class RecordingCoordinator {
         try? modelContext?.save()
     }
 
-    func addMarker(label: String = "重點") {
+    func addMarker(label: String = String(localized: "重點")) {
         guard let session = activeSession else { return }
         let marker = Marker(timestamp: recorder.elapsed, label: label)
         marker.session = session
@@ -176,7 +176,7 @@ final class RecordingCoordinator {
             if let e = error as? ScreenCaptureService.CaptureError {
                 lastError = e.errorDescription
             } else {
-                lastError = "截圖失敗：\(error.localizedDescription)。第一次請到「系統設定 ▸ 隱私權與安全性 ▸ 螢幕錄製」開啟並重啟 App。"
+                lastError = String(localized: "截圖失敗：\(error.localizedDescription)。第一次請到「系統設定 ▸ 隱私權與安全性 ▸ 螢幕錄製」開啟並重啟 App。")
             }
         }
     }
@@ -209,7 +209,7 @@ final class RecordingCoordinator {
 
     /// Render a PDF page range to images and add them as slides.
     func importPDF(_ url: URL, pageRange: ClosedRange<Int>, to session: Session, at baseTime: TimeInterval) async {
-        guard let doc = PDFDocument(url: url) else { lastError = "無法開啟 PDF。"; return }
+        guard let doc = PDFDocument(url: url) else { lastError = String(localized: "無法開啟 PDF。"); return }
         let lower = max(1, pageRange.lowerBound)
         let upper = min(doc.pageCount, pageRange.upperBound)
         guard lower <= upper else { return }
@@ -237,19 +237,19 @@ final class RecordingCoordinator {
 
         isTranscribing = true
         transcriptionProgress = 0
-        transcriptionStage = "準備中…"
+        transcriptionStage = String(localized: "準備中…")
         lastErrorIsDictation = false
         session.transcriptionStatus = "running"
         try? modelContext?.save()
 
         // On-device = WhisperKit (offline). Cloud is Phase 2 → gracefully fall back.
         if settings.transcriptionMode == .cloud {
-            lastError = "雲端逐字稿為 Phase 2，本次改用本機（Whisper）辨識。"
+            lastError = String(localized: "雲端逐字稿為 Phase 2，本次改用本機（Whisper）辨識。")
         }
         let provider: TranscriptionProvider = WhisperTranscriber(
             model: settings.whisperModel,
             onModelLoading: { [weak self] in
-                Task { @MainActor in self?.transcriptionStage = "下載／載入模型中…（首次較久，需網路）" }
+                Task { @MainActor in self?.transcriptionStage = String(localized: "下載／載入模型中…（首次較久，需網路）") }
             })
 
         do {
@@ -259,7 +259,7 @@ final class RecordingCoordinator {
                 progress: { [weak self] p in
                     Task { @MainActor in
                         self?.transcriptionProgress = p
-                        if p > 0 { self?.transcriptionStage = "辨識中…" }
+                        if p > 0 { self?.transcriptionStage = String(localized: "辨識中…") }
                     }
                 })
             // Replace any prior segments.
@@ -314,11 +314,23 @@ final class RecordingCoordinator {
         let segs = session.segments.sorted { $0.start < $1.start }
         guard !segs.isEmpty else { return }
         let transcript = segs.map { "[\(TimeFmt.clock($0.start))] \($0.text)" }.joined(separator: "\n")
-        let system = """
-        你是影片章節編輯。根據帶時間戳的逐字稿，把內容切成數個章節（像 YouTube chapters）。
-        規則：每章一行，格式「mm:ss 章節標題」；時間用逐字稿裡出現過的時間戳，第一章必須是 00:00；
-        標題精簡（≤14 字）、繁體中文、專有名詞保留英文；依長度抓 3-8 章。只輸出章節行，不要其他文字。
-        """
+        let system: String
+        switch settings.summaryOutputLanguage {
+        case .traditionalChinese:
+            system = """
+            你是影片章節編輯。根據帶時間戳的逐字稿，把內容切成數個章節（像 YouTube chapters）。
+            規則：每章一行，格式「mm:ss 章節標題」；時間用逐字稿裡出現過的時間戳，第一章必須是 00:00；
+            標題精簡（≤14 字）、繁體中文、專有名詞保留英文；依長度抓 3-8 章。只輸出章節行，不要其他文字。
+            """
+        case .english:
+            system = """
+            You are a video chapter editor. From the timestamped transcript, split the content into \
+            several chapters (like YouTube chapters).
+            Rules: one chapter per line, formatted "mm:ss Chapter Title"; use timestamps that appear in \
+            the transcript, the first chapter must be 00:00; keep titles short (≤6 words) in English, \
+            keep proper nouns as-is; produce 3-8 chapters by length. Output only the chapter lines, nothing else.
+            """
+        }
         let user = "議程：\(session.title)\n\n逐字稿：\n\(transcript)"
         do {
             let out = try await SummarizerService.complete(system: system, user: user, config: makeSummaryConfig())
@@ -364,7 +376,8 @@ final class RecordingCoordinator {
             anthropicModel: settings.anthropicModel,
             openAIBaseURL: settings.openAIBaseURL,
             openAIKey: settings.openAIAPIKey,
-            openAIModel: settings.openAIModel)
+            openAIModel: settings.openAIModel,
+            outputLanguage: settings.summaryOutputLanguage)
     }
 
     /// Merge several sessions into one event/day digest (markdown).
@@ -380,15 +393,30 @@ final class RecordingCoordinator {
                 user += (notes.isEmpty ? "（這場尚無摘要或筆記）" : notes) + "\n\n"
             }
         }
-        let system = """
-        你是研討會總整理助手。把使用者參加的多場議程彙整成**繁體中文** Markdown，結構：
-        ## 活動總覽（2-3 句）
-        ## 跨場主題與趨勢
-        ## 各場精華（每場 1-2 句）
-        ## 我的行動清單
-        - [ ] …
-        忠於內容、精簡、專有名詞保留英文。
-        """
+        let system: String
+        switch settings.summaryOutputLanguage {
+        case .traditionalChinese:
+            system = """
+            你是研討會總整理助手。把使用者參加的多場議程彙整成**繁體中文** Markdown，結構：
+            ## 活動總覽（2-3 句）
+            ## 跨場主題與趨勢
+            ## 各場精華（每場 1-2 句）
+            ## 我的行動清單
+            - [ ] …
+            忠於內容、精簡、專有名詞保留英文。
+            """
+        case .english:
+            system = """
+            You are a conference recap assistant. Combine the user's multiple sessions into an \
+            **English** Markdown overview with this structure:
+            ## Event Overview (2-3 sentences)
+            ## Cross-session Themes & Trends
+            ## Session Highlights (1-2 sentences each)
+            ## My Action List
+            - [ ] …
+            Stay faithful to the content, be concise, keep proper nouns as-is.
+            """
+        }
         do {
             return try await SummarizerService.complete(system: system, user: user, config: makeSummaryConfig())
         } catch {

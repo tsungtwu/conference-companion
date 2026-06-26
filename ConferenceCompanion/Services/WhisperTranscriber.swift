@@ -21,7 +21,7 @@ final class WhisperTranscriber: TranscriptionProvider {
         do {
             pipe = try await WhisperPipelineCache.shared.pipeline(model: model)
         } catch {
-            throw TranscriptionError.failed("模型載入失敗（首次需下載，請確認網路）：\(error.localizedDescription)")
+            throw TranscriptionError.failed(String(localized: "模型載入失敗（首次需下載，請確認網路）：\(error.localizedDescription)"))
         }
 
         var options = DecodingOptions()

@@ -59,7 +59,7 @@ struct MenuBarContent: View {
         if coordinator.isRecording {
             Text("錄製中 · \(TimeFmt.clock(coordinator.recorder.elapsed))")
             Divider()
-            Button(coordinator.recorder.isPaused ? "繼續錄製" : "暫停") { coordinator.togglePause() }
+            Button(coordinator.recorder.isPaused ? String(localized: "繼續錄製") : String(localized: "暫停")) { coordinator.togglePause() }
             Button("標記重點") { coordinator.addMarker() }
             Button("結束錄製") { Task { await coordinator.stopRecording() } }
         } else {

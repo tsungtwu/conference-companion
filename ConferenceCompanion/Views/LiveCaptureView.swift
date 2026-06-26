@@ -43,7 +43,7 @@ struct LiveCaptureView: View {
         HStack(spacing: Space.m) {
             HStack(spacing: Space.s) {
                 RecordingDot()
-                Text(coordinator.recorder.isPaused ? "已暫停" : "REC")
+                Text(coordinator.recorder.isPaused ? String(localized: "已暫停") : "REC")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(coordinator.recorder.isPaused ? Theme.warning : Theme.rec)
             }
@@ -253,7 +253,7 @@ struct LiveCaptureView: View {
                 .keyboardShortcut("s", modifiers: [.command, .shift]).hidden().frame(width: 0, height: 0)
 
             Spacer()
-            Label(coordinator.settings.transcriptionMode == .onDevice ? "本機逐字稿" : "雲端逐字稿",
+            Label(coordinator.settings.transcriptionMode == .onDevice ? String(localized: "本機逐字稿") : String(localized: "雲端逐字稿"),
                   systemImage: "waveform")
                 .font(.system(size: 11)).foregroundStyle(Theme.text3)
         }

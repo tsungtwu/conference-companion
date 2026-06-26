@@ -83,12 +83,12 @@ extension View {
 // MARK: - Section header label
 
 struct SectionLabel: View {
-    let text: String
+    let text: LocalizedStringKey
     var systemImage: String? = nil
     var body: some View {
         HStack(spacing: Space.xs) {
             if let systemImage { Image(systemName: systemImage) }
-            Text(text.uppercased())
+            Text(text).textCase(.uppercase)
         }
         .font(.system(size: 11, weight: .semibold))
         .tracking(0.6)

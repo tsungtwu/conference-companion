@@ -213,7 +213,7 @@ struct ReviewView: View {
                         .font(.system(size: 11))
                 }
                 .menuStyle(.borderlessButton).fixedSize().tint(Theme.text2)
-                .help("這場的講者語言；改完可重轉逐字稿")
+                .help(String(localized: "這場的講者語言；改完可重轉逐字稿"))
             }
             transcriptArea
             HStack {
@@ -230,7 +230,7 @@ struct ReviewView: View {
                         .font(.system(size: 11, weight: .semibold))
                 }
                 .menuStyle(.borderlessButton).fixedSize().tint(Theme.accent)
-                .help("投影片會錨定到目前的播放位置")
+                .help(String(localized: "投影片會錨定到目前的播放位置"))
             }
             slidesFilmstrip
         }
@@ -287,9 +287,9 @@ struct ReviewView: View {
         if segs.isEmpty {
             let emptyMsg: String = {
                 switch session.transcriptionStatus {
-                case "failed": return "逐字稿產生失敗，可重試。長檔的本機辨識較花時間。"
-                case "done": return "沒有偵測到語音內容。可能太小聲、麥克風沒選對，或講者語言（右上🌐）與內容不符——調整後可重轉。"
-                default: return "這場還沒有逐字稿。"
+                case "failed": return String(localized: "逐字稿產生失敗，可重試。長檔的本機辨識較花時間。")
+                case "done": return String(localized: "沒有偵測到語音內容。可能太小聲、麥克風沒選對，或講者語言（右上🌐）與內容不符——調整後可重轉。")
+                default: return String(localized: "這場還沒有逐字稿。")
                 }
             }()
             VStack(spacing: Space.m) {
@@ -377,10 +377,10 @@ struct ReviewView: View {
                         NSPasteboard.general.setString(text, forType: .string)
                     } label: {
                         Image(systemName: "doc.on.clipboard").font(.system(size: 11))
-                    }.buttonStyle(.plain).foregroundStyle(Theme.text3).help("複製摘要")
+                    }.buttonStyle(.plain).foregroundStyle(Theme.text3).help(String(localized: "複製摘要"))
                     Button { Task { await regenerate() } } label: {
                         Image(systemName: "arrow.clockwise").font(.system(size: 11))
-                    }.buttonStyle(.plain).foregroundStyle(Theme.text3).help("重新產生")
+                    }.buttonStyle(.plain).foregroundStyle(Theme.text3).help(String(localized: "重新產生"))
                 }
             }
             summaryArea
@@ -484,7 +484,7 @@ struct ReviewView: View {
     }
 
     private func dateString(_ d: Date) -> String {
-        let f = DateFormatter(); f.locale = Locale(identifier: "zh_TW")
+        let f = DateFormatter(); f.locale = .current
         f.dateFormat = "M/d HH:mm"
         return f.string(from: d)
     }
@@ -569,7 +569,7 @@ private struct MarkerRow: View {
                 }
             }
             .buttonStyle(.plain)
-            .help("跳到這個時間點")
+            .help(String(localized: "跳到這個時間點"))
             TextField("重點標題（可編輯）", text: $marker.label)
                 .textFieldStyle(.plain)
                 .font(.system(size: 12))
@@ -764,6 +764,7 @@ private struct ZoomableImage: View {
                     zoomButton("100%") { zoom = fit > 0 ? 1 / fit : 1 }
                     zoomButton("−") { zoom = max(0.5, zoom / 1.3) }
                     zoomButton("＋") { zoom = min(12, zoom * 1.3) }
+                    // (labels localized via the LocalizedStringKey zoomButton signature)
                 }
                 .padding(Space.s)
                 .background(Theme.surface2.opacity(0.9), in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
@@ -773,7 +774,7 @@ private struct ZoomableImage: View {
         }
     }
 
-    private func zoomButton(_ label: String, action: @escaping () -> Void) -> some View {
+    private func zoomButton(_ label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(label).font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.text1)
                 .padding(.horizontal, Space.s).padding(.vertical, 4)

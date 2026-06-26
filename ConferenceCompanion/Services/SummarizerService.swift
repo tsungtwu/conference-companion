@@ -21,12 +21,27 @@ enum SummarizerService {
         var openAIBaseURL: String
         var openAIKey: String
         var openAIModel: String
+        var outputLanguage: OutputLanguage
     }
 
     static func summarize(_ input: Input, config: Config, systemOverride: String? = nil) async throws -> String {
         let trimmed = systemOverride?.trimmingCharacters(in: .whitespacesAndNewlines)
-        let system = (trimmed?.isEmpty == false ? trimmed! : defaultSummaryPrompt)
+        let system: String
+        if let trimmed, !trimmed.isEmpty {
+            // Custom prompt: honour it, but steer the output language.
+            system = trimmed + "\n\n" + languageDirective(config.outputLanguage)
+        } else {
+            system = defaultSummaryPrompt(for: config.outputLanguage)
+        }
         return try await complete(system: system, user: buildPrompt(input), config: config)
+    }
+
+    /// One-line instruction appended to custom prompts so the model writes in the chosen language.
+    static func languageDirective(_ lang: OutputLanguage) -> String {
+        switch lang {
+        case .english: return "Write the entire response in English, including all section headings."
+        case .traditionalChinese: return "請全程使用繁體中文輸出，包含所有章節標題。"
+        }
     }
 
     /// Generic chat completion used by both per-session summary and multi-session digest.
@@ -116,8 +131,16 @@ enum SummarizerService {
         }
     }
 
-    /// The built-in default summary prompt. Ships with the app version; shown read-only in Settings.
-    static let defaultSummaryPrompt = """
+    /// The built-in default summary prompt for the given output language.
+    /// Ships with the app version; shown read-only in Settings.
+    static func defaultSummaryPrompt(for lang: OutputLanguage) -> String {
+        switch lang {
+        case .traditionalChinese: return defaultSummaryPromptZhHant
+        case .english: return defaultSummaryPromptEN
+        }
+    }
+
+    private static let defaultSummaryPromptZhHant = """
     你是一位專業的技術研討會筆記整理助手。使用者剛參加完一場議程，提供了逐字稿、\
     現場筆記與投影片文字。請輸出**繁體中文**、可直接分享給同事的 Markdown 摘要，結構如下：
 
@@ -134,6 +157,27 @@ enum SummarizerService {
     - 「引用」（mm:ss）— 若逐字稿有時間資訊就附上
 
     要求：忠於原始內容、不要捏造數據；專有名詞保留英文原文；精簡但完整。
+    """
+
+    private static let defaultSummaryPromptEN = """
+    You are a professional technical-conference note-taking assistant. The user just attended a \
+    session and provided the transcript, live notes, and slide text. Produce a shareable Markdown \
+    summary in **English** with this structure:
+
+    ## TL;DR
+    (3-5 sentences on what the session was about and the most important conclusions)
+
+    ## Key Points
+    - Bullet points focused on technical takeaways, numbers, product names and versions
+
+    ## Action Items / Follow-ups
+    - [ ] Use checkboxes for things worth following up on or evaluating (write "None" if there are none)
+
+    ## Quotes / Key Moments
+    - "Quote" (mm:ss) — include the timestamp when the transcript has timing
+
+    Requirements: stay faithful to the source, do not fabricate data; keep proper nouns in their \
+    original form; concise but complete.
     """
 
     private static func buildPrompt(_ i: Input) -> String {
@@ -175,12 +219,12 @@ enum SummarizerService {
         case noKey, noEndpoint, noModel, badResponse, empty, api(String)
         var errorDescription: String? {
             switch self {
-            case .noKey: return "尚未設定 Anthropic API Key（請到設定填入）。"
-            case .noEndpoint: return "尚未設定 OpenAI 相容 Endpoint（請到設定填入 Base URL）。"
-            case .noModel: return "尚未設定 Model 名稱（請到設定填入）。"
-            case .badResponse: return "API 回應異常。"
-            case .empty: return "API 回傳空白內容。"
-            case .api(let m): return "API 錯誤：\(m)"
+            case .noKey: return String(localized: "尚未設定 Anthropic API Key（請到設定填入）。")
+            case .noEndpoint: return String(localized: "尚未設定 OpenAI 相容 Endpoint（請到設定填入 Base URL）。")
+            case .noModel: return String(localized: "尚未設定 Model 名稱（請到設定填入）。")
+            case .badResponse: return String(localized: "API 回應異常。")
+            case .empty: return String(localized: "API 回傳空白內容。")
+            case .api(let m): return String(localized: "API 錯誤：\(m)")
             }
         }
     }

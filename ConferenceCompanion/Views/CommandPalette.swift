@@ -17,26 +17,26 @@ struct CommandPalette: View {
     private var items: [PaletteItem] {
         var result: [PaletteItem] = []
 
-        result.append(PaletteItem(title: "開始新錄製", subtitle: "新的議程", systemImage: "record.circle") {
+        result.append(PaletteItem(title: String(localized: "開始新錄製"), subtitle: String(localized: "新的議程"), systemImage: "record.circle") {
             dismiss(); onNewRecording()
         })
         if coordinator.isRecording {
-            result.append(PaletteItem(title: coordinator.recorder.isPaused ? "繼續錄製" : "暫停錄製",
-                                      subtitle: "目前錄製中",
+            result.append(PaletteItem(title: coordinator.recorder.isPaused ? String(localized: "繼續錄製") : String(localized: "暫停錄製"),
+                                      subtitle: String(localized: "目前錄製中"),
                                       systemImage: coordinator.recorder.isPaused ? "play.fill" : "pause.fill") {
                 coordinator.togglePause(); dismiss()
             })
-            result.append(PaletteItem(title: "標記重點", subtitle: "在目前時間插入書籤", systemImage: "star.fill") {
+            result.append(PaletteItem(title: String(localized: "標記重點"), subtitle: String(localized: "在目前時間插入書籤"), systemImage: "star.fill") {
                 coordinator.addMarker(); dismiss()
             })
-            result.append(PaletteItem(title: "截目前螢幕", subtitle: "線上會議：把畫面存成投影片", systemImage: "macwindow") {
+            result.append(PaletteItem(title: String(localized: "截目前螢幕"), subtitle: String(localized: "線上會議：把畫面存成投影片"), systemImage: "macwindow") {
                 dismiss(); Task { await coordinator.captureScreen() }
             })
-            result.append(PaletteItem(title: "結束錄製", subtitle: "停止並轉逐字稿", systemImage: "stop.fill") {
+            result.append(PaletteItem(title: String(localized: "結束錄製"), subtitle: String(localized: "停止並轉逐字稿"), systemImage: "stop.fill") {
                 dismiss(); Task { await coordinator.stopRecording() }
             })
         }
-        result.append(PaletteItem(title: "開啟設定", subtitle: "逐字稿、AI、麥克風…", systemImage: "gearshape") {
+        result.append(PaletteItem(title: String(localized: "開啟設定"), subtitle: String(localized: "逐字稿、AI、麥克風…"), systemImage: "gearshape") {
             dismiss(); NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
         })
 

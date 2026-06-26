@@ -36,9 +36,9 @@ enum ScreenCaptureService {
         case noDisplay, notAuthorized
         var errorDescription: String? {
             switch self {
-            case .noDisplay: return "找不到可截取的螢幕。"
+            case .noDisplay: return String(localized: "找不到可截取的螢幕。")
             case .notAuthorized:
-                return "需要「螢幕錄製」權限：系統設定 ▸ 隱私權與安全性 ▸ 螢幕錄製，開啟後重啟 App 再試。"
+                return String(localized: "需要「螢幕錄製」權限：系統設定 ▸ 隱私權與安全性 ▸ 螢幕錄製，開啟後重啟 App 再試。")
             }
         }
     }

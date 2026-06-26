@@ -28,12 +28,14 @@ struct WhisperModel: Identifiable, Hashable {
 }
 
 enum WhisperModels {
-    static let all: [WhisperModel] = [
-        .init(id: "tiny", name: "Tiny（最快、~75MB）"),
-        .init(id: "base", name: "Base（推薦平衡、~145MB）"),
-        .init(id: "small", name: "Small（較準、~480MB）"),
-        .init(id: "large-v3", name: "Large v3（最準、~1.5GB）")
-    ]
+    static var all: [WhisperModel] {
+        [
+            .init(id: "tiny", name: String(localized: "Tiny（最快、~75MB）")),
+            .init(id: "base", name: String(localized: "Base（推薦平衡、~145MB）")),
+            .init(id: "small", name: String(localized: "Small（較準、~480MB）")),
+            .init(id: "large-v3", name: String(localized: "Large v3（最準、~1.5GB）"))
+        ]
+    }
     static func name(for id: String) -> String { all.first { $0.id == id }?.name ?? id }
 }
 
@@ -43,8 +45,8 @@ enum TranscriptionMode: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .onDevice: return "本機（離線、隱私佳）"
-        case .cloud: return "雲端 API（需網路、較準）"
+        case .onDevice: return String(localized: "本機（離線、隱私佳）")
+        case .cloud: return String(localized: "雲端 API（需網路、較準）")
         }
     }
 }
@@ -55,8 +57,8 @@ enum TranscriptionTiming: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .afterStop: return "結束後批次轉（最省電、最穩）"
-        case .live: return "即時上字（耗電，需較好裝置）"
+        case .afterStop: return String(localized: "結束後批次轉（最省電、最穩）")
+        case .live: return String(localized: "即時上字（耗電，需較好裝置）")
         }
     }
 }
@@ -69,9 +71,54 @@ enum LLMProvider: String, CaseIterable, Identifiable {
     var label: String {
         switch self {
         case .anthropic: return "Anthropic (Claude)"
-        case .openai: return "OpenAI 相容（自訂 Endpoint）"
+        case .openai: return String(localized: "OpenAI 相容（自訂 Endpoint）")
         }
     }
+}
+
+/// UI language for the app chrome. Applied by writing AppleLanguages; takes effect on relaunch.
+enum AppLanguage: String, CaseIterable, Identifiable {
+    case system
+    case en
+    case zhHant = "zh-Hant"
+    var id: String { rawValue }
+    /// BCP-47 code written into AppleLanguages; nil = follow the system languages.
+    var localeCode: String? {
+        switch self {
+        case .system: return nil
+        case .en: return "en"
+        case .zhHant: return "zh-Hant"
+        }
+    }
+    /// Native-language picker label ("English"/"繁體中文" stay native; only "Follow System" localizes).
+    var label: String {
+        switch self {
+        case .system: return String(localized: "跟隨系統")
+        case .en: return "English"
+        case .zhHant: return "繁體中文"
+        }
+    }
+}
+
+/// Output language for AI-generated content (summary, chapters, multi-session digest).
+enum SummaryLanguage: String, CaseIterable, Identifiable {
+    case followApp
+    case en
+    case zhHant = "zh-Hant"
+    var id: String { rawValue }
+    var label: String {
+        switch self {
+        case .followApp: return String(localized: "跟隨 App 語言")
+        case .en: return "English"
+        case .zhHant: return "繁體中文"
+        }
+    }
+}
+
+/// Concrete language the AI is asked to write in (after resolving `followApp`).
+enum OutputLanguage {
+    case english
+    case traditionalChinese
 }
 
 /// A user-created, editable summary prompt template. The built-in default is not stored here.
@@ -85,6 +132,22 @@ struct PromptTemplate: Codable, Identifiable, Hashable {
 @Observable
 final class AppSettings {
     static let defaultPromptID = "default"
+
+    // MARK: Languages
+
+    /// App UI language. Persisted both here and as AppleLanguages so macOS picks the
+    /// right localization bundle on next launch (this change requires a relaunch).
+    var appLanguage: AppLanguage {
+        didSet {
+            defaults.set(appLanguage.rawValue, forKey: "appLanguage")
+            applyAppLanguage()
+        }
+    }
+    /// Output language for AI summaries / chapters / digest. Takes effect immediately.
+    var summaryLanguage: SummaryLanguage {
+        didSet { defaults.set(summaryLanguage.rawValue, forKey: "summaryLanguage") }
+    }
+
     var transcriptionMode: TranscriptionMode {
         didSet { defaults.set(transcriptionMode.rawValue, forKey: "transcriptionMode") }
     }
@@ -147,6 +210,8 @@ final class AppSettings {
 
     init() {
         let d = UserDefaults.standard
+        self.appLanguage = AppLanguage(rawValue: d.string(forKey: "appLanguage") ?? "") ?? .system
+        self.summaryLanguage = SummaryLanguage(rawValue: d.string(forKey: "summaryLanguage") ?? "") ?? .followApp
         self.transcriptionMode = TranscriptionMode(rawValue: d.string(forKey: "transcriptionMode") ?? "") ?? .onDevice
         self.transcriptionTiming = TranscriptionTiming(rawValue: d.string(forKey: "transcriptionTiming") ?? "") ?? .afterStop
         self.recognitionLocale = d.string(forKey: "recognitionLocale") ?? "en-US"
@@ -193,11 +258,40 @@ final class AppSettings {
     var summaryReadinessWarning: String? {
         switch summaryProvider {
         case .anthropic:
-            return anthropicAPIKey.isEmpty ? "需先到設定填入 Anthropic API Key" : nil
+            return anthropicAPIKey.isEmpty ? String(localized: "需先到設定填入 Anthropic API Key") : nil
         case .openai:
-            if openAIBaseURL.trimmingCharacters(in: .whitespaces).isEmpty { return "需先到設定填入 OpenAI 相容 Endpoint" }
-            if openAIModel.trimmingCharacters(in: .whitespaces).isEmpty { return "需先到設定填入 Model 名稱" }
+            if openAIBaseURL.trimmingCharacters(in: .whitespaces).isEmpty { return String(localized: "需先到設定填入 OpenAI 相容 Endpoint") }
+            if openAIModel.trimmingCharacters(in: .whitespaces).isEmpty { return String(localized: "需先到設定填入 Model 名稱") }
             return nil
+        }
+    }
+
+    // MARK: - Language application
+
+    /// Sync the chosen UI language into AppleLanguages so macOS loads the matching
+    /// localization on next launch. "Follow system" removes the override.
+    private func applyAppLanguage() {
+        if let code = appLanguage.localeCode {
+            defaults.set([code], forKey: "AppleLanguages")
+        } else {
+            defaults.removeObject(forKey: "AppleLanguages")
+        }
+    }
+
+    /// Resolve the AI output language, following the app UI language when set to `.followApp`.
+    var summaryOutputLanguage: OutputLanguage {
+        switch summaryLanguage {
+        case .en: return .english
+        case .zhHant: return .traditionalChinese
+        case .followApp:
+            switch appLanguage {
+            case .en: return .english
+            case .zhHant: return .traditionalChinese
+            case .system:
+                // No explicit app language → infer from the active localization.
+                let lang = Bundle.main.preferredLocalizations.first ?? "en"
+                return lang.hasPrefix("zh") ? .traditionalChinese : .english
+            }
         }
     }
 }

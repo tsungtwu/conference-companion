@@ -83,7 +83,7 @@ struct SidebarView: View {
                     .foregroundStyle(Theme.accent)
             }
             .buttonStyle(.plain)
-            .help("開始新錄製")
+            .help(String(localized: "開始新錄製"))
             .disabled(coordinator.isRecording)
         }
         .padding(.horizontal, Space.m)
@@ -132,7 +132,7 @@ struct SidebarView: View {
                 Image(systemName: "sparkles.rectangle.stack").font(.system(size: 13))
             }
             .buttonStyle(.plain).foregroundStyle(Theme.text2)
-            .help("把目前清單（可先用活動/搜尋篩選）彙整成一份總結")
+            .help(String(localized: "把目前清單（可先用活動/搜尋篩選）彙整成一份總結"))
             .disabled(filtered.isEmpty)
             Text("\(filtered.count) 場")
                 .font(.system(size: 11)).foregroundStyle(Theme.text3)
@@ -144,11 +144,11 @@ struct SidebarView: View {
 
     private func dayLabel(_ date: Date) -> String {
         let cal = Calendar.current
-        if cal.isDateInToday(date) { return "今天" }
-        if cal.isDateInYesterday(date) { return "昨天" }
+        if cal.isDateInToday(date) { return String(localized: "今天") }
+        if cal.isDateInYesterday(date) { return String(localized: "昨天") }
         let f = DateFormatter()
-        f.locale = Locale(identifier: "zh_TW")
-        f.dateFormat = "M月d日 EEEE"
+        f.locale = .current
+        f.setLocalizedDateFormatFromTemplate("EEEEMMMd")
         return f.string(from: date)
     }
 }

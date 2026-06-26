@@ -168,7 +168,7 @@ final class AudioRecorder: NSObject {
 
     enum RecorderError: LocalizedError {
         case couldNotStart
-        var errorDescription: String? { "無法開始錄音，請確認麥克風權限與裝置。" }
+        var errorDescription: String? { String(localized: "無法開始錄音，請確認麥克風權限與裝置。") }
     }
 }
 

@@ -24,11 +24,11 @@ enum TranscriptionError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notAuthorized: return "語音辨識未授權，請到系統設定開啟。"
+        case .notAuthorized: return String(localized: "語音辨識未授權，請到系統設定開啟。")
         case .dictationDisabled:
-            return "本機逐字稿需先開啟 macOS「聽寫」：系統設定 ▸ 鍵盤 ▸ 聽寫，並下載該語言模型後再試。"
-        case .recognizerUnavailable(let l): return "此語言（\(l)）的語音辨識目前無法使用。"
-        case .failed(let m): return "轉逐字稿失敗：\(m)"
+            return String(localized: "本機逐字稿需先開啟 macOS「聽寫」：系統設定 ▸ 鍵盤 ▸ 聽寫，並下載該語言模型後再試。")
+        case .recognizerUnavailable(let l): return String(localized: "此語言（\(l)）的語音辨識目前無法使用。")
+        case .failed(let m): return String(localized: "轉逐字稿失敗：\(m)")
         }
     }
 }

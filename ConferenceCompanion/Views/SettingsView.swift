@@ -2,10 +2,31 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settingsEnv
+    /// UI language when this Settings window opened — used to detect a pending relaunch.
+    @State private var initialAppLanguage: AppLanguage?
 
     var body: some View {
         @Bindable var settings = settingsEnv
         Form {
+            Section("語言") {
+                Picker("App 介面語言", selection: $settings.appLanguage) {
+                    ForEach(AppLanguage.allCases) { Text($0.label).tag($0) }
+                }
+                Picker("摘要輸出語言", selection: $settings.summaryLanguage) {
+                    ForEach(SummaryLanguage.allCases) { Text($0.label).tag($0) }
+                }
+                if let initial = initialAppLanguage, settings.appLanguage != initial {
+                    HStack(spacing: Space.m) {
+                        Text("介面語言變更需重新啟動 App 才會套用。")
+                            .font(.system(size: 11)).foregroundStyle(Theme.text3)
+                        Spacer()
+                        Button("立即重新啟動") { AppRelauncher.relaunch() }
+                    }
+                }
+                Text("「摘要輸出語言」即時生效，下次產生摘要就套用；可與介面語言分開設定。")
+                    .font(.system(size: 11)).foregroundStyle(Theme.text3)
+            }
+
             Section("逐字稿") {
                 Picker("辨識來源", selection: $settings.transcriptionMode) {
                     ForEach(TranscriptionMode.allCases) { Text($0.label).tag($0) }
@@ -57,7 +78,7 @@ struct SettingsView: View {
 
                 if settings.selectedPromptID == AppSettings.defaultPromptID {
                     ScrollView {
-                        Text(SummarizerService.defaultSummaryPrompt)
+                        Text(SummarizerService.defaultSummaryPrompt(for: settings.summaryOutputLanguage))
                             .font(.system(size: 11, design: .monospaced))
                             .foregroundStyle(Theme.text3)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -65,7 +86,8 @@ struct SettingsView: View {
                     }
                     .frame(height: 120)
                     Button("以預設為基礎，新建可編輯範本") {
-                        settings.addPrompt(name: "我的範本", content: SummarizerService.defaultSummaryPrompt)
+                        settings.addPrompt(name: String(localized: "我的範本"),
+                                           content: SummarizerService.defaultSummaryPrompt(for: settings.summaryOutputLanguage))
                     }
                     Text("預設範本不可編輯、會隨 App 版本更新；要客製就新建一個。")
                         .font(.system(size: 11)).foregroundStyle(Theme.text3)
@@ -80,7 +102,8 @@ struct SettingsView: View {
                         .overlay(RoundedRectangle(cornerRadius: Radius.control).stroke(Theme.border, lineWidth: 1))
                     HStack {
                         Button("再新建一個") {
-                            settings.addPrompt(name: "我的範本", content: SummarizerService.defaultSummaryPrompt)
+                            settings.addPrompt(name: String(localized: "我的範本"),
+                                               content: SummarizerService.defaultSummaryPrompt(for: settings.summaryOutputLanguage))
                         }
                         Spacer()
                         Button("刪除此範本", role: .destructive) { settings.deleteSelectedPrompt() }
@@ -105,6 +128,7 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .padding(Space.l)
         .background(Theme.base)
+        .onAppear { if initialAppLanguage == nil { initialAppLanguage = settingsEnv.appLanguage } }
     }
 
     /// Binding into the currently selected custom template (mutations persist via AppSettings).

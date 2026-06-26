@@ -217,7 +217,7 @@ struct NewSessionSheet: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func field(_ label: String, text: Binding<String>, placeholder: String) -> some View {
+    private func field(_ label: LocalizedStringKey, text: Binding<String>, placeholder: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: Space.xs) {
             Text(label).font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.text3)
             TextField(placeholder, text: text)

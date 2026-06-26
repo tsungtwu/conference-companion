@@ -9,13 +9,13 @@ enum ExportService {
     static func buildMarkdown(_ session: Session, imageDir: String? = nil) -> String {
         var md = "# \(session.title)\n\n"
         var meta: [String] = []
-        if !session.speaker.isEmpty { meta.append("講者：\(session.speaker)") }
-        if !session.room.isEmpty { meta.append("地點：\(session.room)") }
-        if !session.track.isEmpty { meta.append("Track：\(session.track)") }
-        if !session.eventName.isEmpty { meta.append("活動：\(session.eventName)") }
-        if !session.labels.isEmpty { meta.append("標籤：" + session.labels.joined(separator: ", ")) }
-        meta.append("時長：\(TimeFmt.clock(session.duration))")
-        meta.append("日期：\(dateString(session.startedAt))")
+        if !session.speaker.isEmpty { meta.append(String(localized: "講者：\(session.speaker)")) }
+        if !session.room.isEmpty { meta.append(String(localized: "地點：\(session.room)")) }
+        if !session.track.isEmpty { meta.append(String(localized: "Track：\(session.track)")) }
+        if !session.eventName.isEmpty { meta.append(String(localized: "活動：\(session.eventName)")) }
+        if !session.labels.isEmpty { meta.append(String(localized: "標籤：\(session.labels.joined(separator: ", "))")) }
+        meta.append(String(localized: "時長：\(TimeFmt.clock(session.duration))"))
+        meta.append(String(localized: "日期：\(dateString(session.startedAt))"))
         md += meta.joined(separator: " · ") + "\n\n"
 
         if let summary = session.summaryText, !summary.isEmpty {
@@ -24,7 +24,7 @@ enum ExportService {
 
         let chapters = session.chapters.sorted { $0.timestamp < $1.timestamp }
         if !chapters.isEmpty {
-            md += "## 🔖 章節\n"
+            md += String(localized: "## 🔖 章節\n")
             for c in chapters { md += "- \(TimeFmt.clock(c.timestamp)) \(c.title)\n" }
             md += "\n"
         }
@@ -32,7 +32,7 @@ enum ExportService {
         let highlights = session.notes.filter { $0.isHighlight }.sorted { $0.timestamp < $1.timestamp }
         let markers = session.markers.sorted { $0.timestamp < $1.timestamp }
         if !highlights.isEmpty || !markers.isEmpty {
-            md += "## ⭐ 重點時刻\n"
+            md += String(localized: "## ⭐ 重點時刻\n")
             for h in highlights { md += "- [\(TimeFmt.clock(h.timestamp))] \(h.text)\n" }
             for m in markers { md += "- [\(TimeFmt.clock(m.timestamp))] \(m.label)\n" }
             md += "\n"
@@ -40,14 +40,14 @@ enum ExportService {
 
         let notes = session.notes.sorted { $0.timestamp < $1.timestamp }
         if !notes.isEmpty {
-            md += "## 📝 我的筆記\n"
+            md += String(localized: "## 📝 我的筆記\n")
             for n in notes { md += "- [\(TimeFmt.clock(n.timestamp))] \(n.isHighlight ? "⭐ " : "")\(n.text)\n" }
             md += "\n"
         }
 
         let slides = session.slides.sorted { $0.timestamp < $1.timestamp }
         if !slides.isEmpty {
-            md += "## 🖼 投影片（\(slides.count)）\n"
+            md += String(localized: "## 🖼 投影片（\(slides.count)）\n")
             for s in slides {
                 if let imageDir {
                     md += "**\(TimeFmt.clock(s.timestamp))**\n\n![slide](\(imageDir)/\(s.imageFileName))\n\n"
@@ -64,7 +64,7 @@ enum ExportService {
 
         let segs = session.segments.sorted { $0.start < $1.start }
         if !segs.isEmpty {
-            md += "## 🗣 逐字稿\n"
+            md += String(localized: "## 🗣 逐字稿\n")
             for s in segs { md += "**[\(TimeFmt.clock(s.start))]** \(s.text)\n\n" }
         }
         return md
@@ -132,7 +132,7 @@ enum ExportService {
     }
 
     private static func dateString(_ d: Date) -> String {
-        let f = DateFormatter(); f.locale = Locale(identifier: "zh_TW")
+        let f = DateFormatter(); f.locale = .current
         f.dateFormat = "yyyy/M/d HH:mm"
         return f.string(from: d)
     }

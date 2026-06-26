@@ -4,6 +4,7 @@ options:
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
+  developmentLanguage: zh-Hant
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -12,6 +13,7 @@ settings:
     ENABLE_HARDENED_RUNTIME: NO
     CODE_SIGN_STYLE: Automatic
     CODE_SIGN_IDENTITY: "-"
+    SWIFT_EMIT_LOC_STRINGS: YES
 packages:
   WhisperKit:
     url: https://github.com/argmaxinc/WhisperKit.git
