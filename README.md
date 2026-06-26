@@ -1,40 +1,201 @@
 # Conference Companion
 
-一個 macOS 研討會助手：現場錄講者聲音、邊聽邊打筆記、用 iPhone 連續互通相機拍投影片、
-標記重點，結束後自動轉逐字稿（本機）並用 Claude 產生可分享的摘要。
+<div align="center">
 
-專為 **GTC 2026（6/1、6/3、6/4）現場實體** 場景設計。
+<img src="ConferenceCompanion/Resources/Assets.xcassets/AppIcon.appiconset/icon_256.png" width="128" height="128" alt="Conference Companion">
 
-## 需求
-- macOS 14+（開發機為 macOS 26 / Xcode 26.5）
-- 第一次開啟會請求：麥克風、相機、語音辨識權限
-- AI 總結需 Anthropic API Key（設定 ▸ AI 總結）
+![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)
+![Platform](https://img.shields.io/badge/platform-macOS%2014+-lightgrey.svg)
+![Swift](https://img.shields.io/badge/Swift-5-orange.svg)
+![Built with Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-8A2BE2.svg)
 
-## 開啟與執行
+**A macOS companion for live conference sessions**
+
+Record the speaker, take timestamped notes, capture slides, then get an on-device
+transcript and a shareable AI summary — all from one window.
+
+Built for **GTC 2026** (June 1 / 3 / 4), in person.
+
+</div>
+
+---
+
+## ✨ Features
+
+- 🎙️ **Live Recording** — record the speaker with a real-time waveform, timer, and pause/resume
+- ⌨️ **Timestamped Notes** — type as you listen; every note is stamped with the recording clock
+- ⭐ **One-Tap Markers** — bookmark key moments with ⌘M
+- 📷 **Slide Capture** — shoot slides with your iPhone via Continuity Camera (⌘P), with Vision OCR
+- 🖥️ **Screen Capture** — for online meetings, snapshot the screen as a slide (⌘⇧S, optional 3s delay)
+- 📄 **PDF Import** — bring in a slide deck PDF (with preview + page range)
+- 🗣️ **On-Device Transcription** — fully offline via WhisperKit; no venue network, no cloud API
+- ▶️ **Review Mode** — timeline scrubber synced to the transcript, slide filmstrip, tappable chapters
+- ✨ **AI Summary & Chapters** — TL;DR, key points, action items, quotes, plus YouTube-style chapters
+- 📚 **Event Digest** — roll several sessions up into one event overview
+- 🌏 **Bilingual UI** — English / Traditional Chinese, with an independent language for AI output
+- 📤 **Export** — copy a shareable summary, save Markdown, or export a `.zip` with slide images
+- 🗂️ **Organized** — sessions grouped by day and event, full-text search, and a ⌘K command palette
+
+---
+
+## 🖥️ How It Works
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│                                                                    │
+│  1. Start a session  ──→  🎙️ Record speaker + 🌊 live waveform     │
+│                                                                    │
+│  2. As you listen    ──→  ⌨️ Notes   ⭐ Markers   📷 Slides (OCR)  │
+│                                                                    │
+│  3. Press Stop       ──→  🗣️ On-device transcript (WhisperKit)     │
+│                           (offline · battery-friendly)             │
+│                                                                    │
+│  4. Generate         ──→  ✨ AI summary + chapters (Claude / API)  │
+│                                                                    │
+│  5. Share            ──→  📤 Markdown · shareable text · .zip      │
+│                                                                    │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+Media lives under `~/Library/Application Support/ConferenceCompanion/<sessionID>/`.
+
+---
+
+## 🚀 Quick Start
+
+### Build from Source
+
 ```bash
+# Install XcodeGen if you don't have it
+brew install xcodegen
+
 cd ~/Documents/workspace/ConferenceCompanion
-xcodegen generate        # 由 project.yml 產生 .xcodeproj
+
+# Generate the .xcodeproj from project.yml
+xcodegen generate
+
+# Open and run (Scheme: ConferenceCompanion)
 open ConferenceCompanion.xcodeproj
 ```
-在 Xcode 按 ▶ 執行（Scheme: ConferenceCompanion）。
 
-## Phase 1 功能（已實作）
-- 🎙️ 錄音 + 即時波形 + 計時 + 暫停/繼續
-- ⌨️ 即時筆記（自動時間戳）
-- ⭐ 一鍵標記重點（⌘M）
-- 📷 拍投影片（⌘P，AVCapture，含 iPhone 連續互通相機）+ Vision OCR
-- 🗂 議程清單（依日期分組）、深色現代化 UI
-- 🗣 本機批次逐字稿（Apple Speech，離線）
-- ▶️ 回顧頁：時間軸 scrubber ↔ 逐字稿同步、投影片膠卷、跳轉
-- ✨ Claude 自動總結（TL;DR / 重點 / 行動項 / 金句）
-- 📤 匯出 Markdown / 複製分享摘要
+Press ▶ in Xcode to build and run.
 
-## 架構
-- SwiftUI + SwiftData（@Model）
-- 服務層協定化：`TranscriptionProvider`（本機 Speech 已實作，雲端為 Phase 2）
-- 媒體存於 `~/Library/Application Support/ConferenceCompanion/<sessionID>/`
+> `project.yml` is the source of truth — the `.xcodeproj` is generated and not tracked in git.
 
-## 現場小提醒
-- 用 AirPods／外接麥克風收講者更清楚
-- 部分場次禁止錄音/拍照，開錄前留意現場標示與議程規範
-- 長場次本機逐字稿較花時間，建議散場後再轉
+---
+
+## 🔐 First Launch
+
+The app requests permissions the first time each feature is used:
+
+1. **Microphone** — to record the speaker
+2. **Camera** — to capture slides (including iPhone Continuity Camera)
+3. **Speech Recognition** — for on-device transcription
+4. **Screen Recording** — only for the online-meeting screenshot feature
+   (enable it in *System Settings ▸ Privacy & Security ▸ Screen Recording*, then relaunch)
+
+For AI summaries, add an **Anthropic API key** (or any OpenAI-compatible endpoint)
+under *Settings ▸ Language / AI*. On the first transcription, WhisperKit downloads the
+selected model once (needs network); everything after that is offline.
+
+---
+
+## ⌨️ Usage
+
+1. Click **＋** (or ⌘K → *Start New Recording*) and fill in the session details
+2. Take notes as you listen — press **Enter** to add a timestamped note
+3. Press **⌘M** to mark a highlight; **⌘P** to capture a slide; **⌘⇧S** to screenshot the screen
+4. Press **Stop** — the transcript is generated on-device automatically
+5. In Review, press **✨ Generate Summary** for a TL;DR, key points, action items, and chapters
+6. **Share / Export** to copy the summary, save Markdown, or export a `.zip` with slides
+
+---
+
+## ⚙️ Settings
+
+| Setting | Options | Default |
+|---------|---------|---------|
+| App Language | Follow System, English, 繁體中文 *(applied on relaunch)* | Follow System |
+| Summary Output Language | Follow App, English, 繁體中文 *(applied immediately)* | Follow App |
+| Transcription Source | On-device, Cloud *(Phase 2 — falls back to on-device)* | On-device |
+| Transcription Timing | Batch after stop, Live | Batch after stop |
+| Default Speaker Language | English (US/UK), 中文 (繁/简), 日本語, 한국어 | English (US) |
+| On-Device Model (Whisper) | tiny, base, small, large-v3 | base |
+| AI Provider | Anthropic (Claude), OpenAI-compatible | Anthropic |
+| Model | e.g. `claude-sonnet-4-6` (Anthropic) or any model name | `claude-sonnet-4-6` |
+
+The UI language and the AI summary language are independent — e.g. a Chinese UI can still
+produce English summaries, and vice versa.
+
+---
+
+## 🏗️ Architecture
+
+```
+ConferenceCompanion/
+├── App/
+│   ├── ConferenceCompanionApp.swift   # Entry point: WindowGroup + Settings + MenuBarExtra
+│   ├── RecordingCoordinator.swift     # Central controller (record, capture, transcribe, AI)
+│   └── AudioPlayerModel.swift         # Review-page playback
+├── Models/
+│   └── Models.swift                   # SwiftData @Model: Session, Note, SlideCapture,
+│                                      #   TranscriptSegment, Chapter, Marker
+├── Services/
+│   ├── AppSettings.swift              # UserDefaults-backed settings + language enums
+│   ├── AppRelauncher.swift            # Relaunch to apply a changed UI language
+│   ├── AudioRecorder.swift            # AVAudioRecorder + live level / waveform
+│   ├── AudioInput.swift               # CoreAudio input-device selection
+│   ├── TranscriptionProvider.swift    # Protocol: on-device / cloud are interchangeable
+│   ├── WhisperTranscriber.swift       # WhisperKit (Core ML) on-device transcription
+│   ├── OCRService.swift               # Vision OCR for slides
+│   ├── SlideCaptureService.swift      # AVCapture camera (Continuity Camera)
+│   ├── ScreenCaptureService.swift     # ScreenCaptureKit screenshot
+│   ├── SummarizerService.swift        # Claude / OpenAI-compatible, bilingual prompts
+│   ├── ExportService.swift            # Markdown / .zip export
+│   └── Storage.swift                  # On-disk media layout
+├── Views/
+│   ├── ContentView.swift              # Split view + new-session sheet + digest
+│   ├── SidebarView.swift              # Sessions grouped by day / event
+│   ├── LiveCaptureView.swift          # In-progress recording UI
+│   ├── ReviewView.swift               # Playback + transcript + slides + summary
+│   ├── SettingsView.swift             # Settings (Language, Transcription, AI, …)
+│   ├── CameraCaptureView.swift        # Camera capture sheet
+│   ├── PDFImportView.swift            # PDF slide import with preview
+│   ├── CommandPalette.swift           # ⌘K command palette
+│   └── Components/                     # DesignSystem, UIComponents, WaveformView
+└── Resources/
+    ├── Localizable.xcstrings          # String Catalog (zh-Hant source + English)
+    └── Assets.xcassets/
+```
+
+### Tech Stack
+
+- **Language:** Swift 5
+- **UI:** SwiftUI (+ MenuBarExtra, Settings scene)
+- **Data:** SwiftData (`@Model`)
+- **Audio:** AVAudioRecorder
+- **Transcription:** WhisperKit (Core ML, on-device)
+- **Slides:** AVCapture (Continuity Camera) + ScreenCaptureKit + PDFKit, with Vision OCR
+- **AI:** Anthropic Claude / any OpenAI-compatible endpoint (URLSession)
+- **Localization:** String Catalog (`Localizable.xcstrings`, zh-Hant source + English)
+- **Build:** XcodeGen + xcodebuild
+
+---
+
+## 📋 Requirements
+
+- macOS 14+ (developed on macOS 26 / Xcode 26.5)
+- Xcode 16+ and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
+- An Anthropic API key, or an OpenAI-compatible endpoint, for AI summaries (optional)
+
+---
+
+## 📍 On-Site Tips
+
+- Use AirPods or an external mic to capture the speaker more clearly
+- Some sessions prohibit recording/photography — check the on-site signage and agenda rules first
+- On-device transcription for long sessions takes a while; transcribe after the session if you can
+
+---
+
+Built with assistance from Claude Code 🤖
